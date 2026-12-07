@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viagem ao Peru · Cusco + Machu Picchu · julho</title>
+<meta name="description" content="Roteiro e orçamento da viagem em família para Cusco e Machu Picchu.">
+<meta property="og:title" content="Viagem ao Peru · Cusco + Machu Picchu">
+<meta property="og:description" content="Roteiro dia a dia e orçamento interativo da viagem em família.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --terra:#c4512b; --terra-d:#9c3a1c; --sol:#f2b33d; --verde:#2f6b4f; --verde-l:#e4efe7;
+    --ceu:#f7efe4; --tinta:#2a1f1a; --cinza:#6f645c; --linha:#e8ddd0; --card:#fffaf3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--tinta);background:var(--ceu);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#f9d9a8 0%,#f4b47a 45%,#e08455 100%);color:#fff;padding:56px 0 0}
+  .hero .sun{position:absolute;right:12%;top:40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fff4cf 0%,#ffd56b 60%,rgba(255,213,107,0) 72%)}
+  .hero .wrap{position:relative;z-index:2}
+  .tag{display:inline-block;background:rgba(42,31,26,.25);backdrop-filter:blur(4px);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em}
+  .hero h1{font-size:clamp(38px,8vw,72px);margin:14px 0 10px;text-shadow:0 2px 18px rgba(120,40,10,.25)}
+  .hero p.sub{font-size:clamp(16px,2.4vw,20px);max-width:560px;opacity:.95}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+  .chip{background:#fff;color:var(--tinta);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(120,40,10,.15)}
+  .mountains{display:block;width:100%;height:auto;margin-top:28px}
+
+  /* TOTAL CARD */
+  .total-card{background:var(--tinta);color:#fff;border-radius:24px;padding:28px;margin:-40px auto 0;position:relative;z-index:3;box-shadow:0 20px 50px rgba(42,31,26,.25);display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .total-card .lbl{font-size:13px;text-transform:uppercase;letter-spacing:.08em;opacity:.7;font-weight:600}
+  .total-card .big{font-family:Fraunces,serif;font-size:clamp(34px,6vw,52px);font-weight:800;color:var(--sol)}
+  .total-card .mid{font-family:Fraunces,serif;font-size:clamp(26px,4.5vw,38px);font-weight:800}
+  .total-card .note{grid-column:1/-1;font-size:14px;opacity:.75;border-top:1px solid rgba(255,255,255,.15);padding-top:14px}
+
+  section{padding:64px 0 8px}
+  .kicker{color:var(--terra);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+  section h2{font-size:clamp(28px,5vw,40px);margin:6px 0 10px}
+  .lead{color:var(--cinza);max-width:640px}
+
+  /* AJUSTES */
+  .ajustes{background:var(--card);border:1px solid var(--linha);border-radius:20px;padding:22px;margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .ajuste label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+  .stepper{display:flex;align-items:center;gap:10px}
+  .stepper button{width:40px;height:40px;border-radius:12px;border:none;background:var(--terra);color:#fff;font-size:22px;font-weight:700;cursor:pointer}
+  .stepper button:active{transform:scale(.95)}
+  .stepper output{font-family:Fraunces,serif;font-size:28px;font-weight:800;min-width:34px;text-align:center}
+  .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--linha);cursor:pointer;font-size:15px}
+  .toggle:last-child{border-bottom:none}
+  .switch{position:relative;width:46px;height:26px;flex:none}
+  .switch input{opacity:0;width:0;height:0}
+  .switch span{position:absolute;inset:0;background:#d8cdbf;border-radius:999px;transition:.2s}
+  .switch span:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .switch input:checked+span{background:var(--verde)}
+  .switch input:checked+span:before{transform:translateX(20px)}
+  select,input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--linha);border-radius:12px;font:inherit;background:#fff}
+  .rates{display:flex;gap:10px}
+  .rates div{flex:1}
+  .rates small{display:block;color:var(--cinza);font-size:12px;margin-bottom:4px}
+
+  /* CATEGORIAS */
+  .cats{display:grid;gap:14px;margin-top:22px}
+  .cat{background:var(--card);border:1px solid var(--linha);border-radius:20px;overflow:hidden}
+  .cat summary{list-style:none;display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:14px;padding:16px 18px;cursor:pointer}
+  .cat summary::-webkit-details-marker{display:none}
+  .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px}
+  .cat h3{font-size:19px}
+  .bar{height:8px;background:#efe5d8;border-radius:999px;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .cat .val{font-family:Fraunces,serif;font-weight:800;font-size:20px;text-align:right}
+  .cat .val small{display:block;font-family:Inter;font-weight:500;font-size:12px;color:var(--cinza)}
+  .cat[open] summary{border-bottom:1px solid var(--linha)}
+  .items{padding:6px 18px 14px}
+  .item{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed var(--linha);font-size:15px}
+  .item:last-child{border-bottom:none}
+  .item .d{color:var(--cinza);font-size:13px}
+  .item b{white-space:nowrap}
+  .item.off{opacity:.35;text-decoration:line-through}
+
+  /* ROTEIRO */
+  .days{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 14px;margin-top:20px;scroll-snap-type:x mandatory}
+  .day-btn{flex:none;scroll-snap-align:start;border:2px solid var(--linha);background:var(--card);border-radius:16px;padding:10px 14px;text-align:left;cursor:pointer;font:inherit;min-width:92px}
+  .day-btn b{display:block;font-family:Fraunces,serif;font-size:22px}
+  .day-btn span{font-size:12px;color:var(--cinza);font-weight:600;text-transform:uppercase}
+  .day-btn.on{border-color:var(--terra);background:var(--terra);color:#fff}
+  .day-btn.on span{color:#ffe3d6}
+  .day-card{background:var(--card);border:1px solid var(--linha);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1fr 1.2fr}
+  .day-art{min-height:260px;display:flex;align-items:flex-end}
+  .day-art svg{width:100%;height:100%;display:block}
+  .day-body{padding:26px}
+  .day-body h3{font-size:28px;margin:4px 0 12px}
+  .day-body ul{list-style:none;display:grid;gap:10px}
+  .day-body li{display:flex;gap:10px;align-items:flex-start}
+  .day-body li:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--sol);margin-top:9px}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--verde-l);color:var(--verde);margin-top:14px}
+
+  /* DICAS */
+  .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:22px}
+  .tip{background:var(--card);border:1px solid var(--linha);border-radius:20px;padding:20px}
+  .tip .ico{margin-bottom:12px}
+  .tip h3{font-size:19px;margin-bottom:6px}
+  .tip p{color:var(--cinza);font-size:15px}
+
+  /* COMPARA */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+  .opt{border-radius:20px;padding:22px;border:2px solid var(--linha);background:var(--card)}
+  .opt.best{border-color:var(--verde);position:relative}
+  .opt.best:after{content:"Mais barato";position:absolute;top:-12px;right:16px;background:var(--verde);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+  .opt h3{font-size:20px}
+  .opt .p{font-family:Fraunces,serif;font-size:32px;font-weight:800;margin:8px 0}
+  .opt p{color:var(--cinza);font-size:14px}
+
+  footer{margin-top:64px;background:var(--tinta);color:#d9cfc4;padding:34px 0;font-size:14px}
+  footer a{color:var(--sol)}
+
+  @media (max-width:700px){
+    .total-card{grid-template-columns:1fr;margin:-30px 16px 0;padding:22px}
+    .day-card{grid-template-columns:1fr}
+    .day-art{min-height:170px}
+    .compare{grid-template-columns:1fr}
+    .cat summary{grid-template-columns:44px 1fr auto;gap:10px;padding:14px}
+    .ico{width:44px;height:44px;font-size:22px;border-radius:13px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="sun"></div>
+  <div class="wrap">
+    <span class="tag">🇵🇪 Viagem em família · simulação julho</span>
+    <h1>Cusco &amp;<br>Machu Picchu</h1>
+    <p class="sub">Roteiro de 7 dias e quanto custa tudo, do carro até a última empanada. Mexa nos botões para ver o preço mudar.</p>
+    <div class="chips">
+      <span class="chip">📅 Qua 14 → Ter 20 de julho</span>
+      <span class="chip">👨‍👩‍👧 6 adultos + bebê no colo</span>
+      <span class="chip">🏠 Casa no Airbnb</span>
+    </div>
+  </div>
+  <svg class="mountains" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#b9643f" d="M0 170 L120 90 L210 150 L330 40 L450 140 L560 70 L690 160 L820 60 L960 150 L1080 80 L1210 150 L1330 70 L1440 130 V260 H0Z"/>
+    <path fill="#fff" opacity=".85" d="M330 40 L355 62 L340 60 L322 70 L310 58Z M820 60 L845 82 L828 80 L812 90 L800 78Z M1330 70 L1352 90 L1338 88 L1322 96 L1312 86Z"/>
+    <path fill="#8e4528" d="M0 200 L150 130 L260 190 L400 110 L540 190 L700 120 L850 200 L1000 120 L1150 190 L1300 130 L1440 180 V260 H0Z"/>
+    <path fill="#2f6b4f" d="M0 230 Q180 190 360 225 T720 220 T1080 225 T1440 215 V260 H0Z"/>
+    <path fill="#f7efe4" d="M0 252 Q360 236 720 250 T1440 246 V260 H0Z"/>
+  </svg>
+</header>
+
+<div class="wrap">
+  <div class="total-card" aria-live="polite">
+    <div>
+      <div class="lbl">Total da viagem</div>
+      <div class="big" id="total">R$ 0</div>
+    </div>
+    <div>
+      <div class="lbl">Por adulto</div>
+      <div class="mid" id="porAdulto">R$ 0</div>
+    </div>
+    <div class="note" id="resumo">Estimativa com preços encontrados na internet para julho de 2027.</div>
+  </div>
+</div>
+
+<!-- AJUSTES -->
+<section id="ajustes">
+  <div class="wrap">
+    <span class="kicker">Simule</span>
+    <h2>Ajuste do seu jeito</h2>
+    <p class="lead">Mude o número de pessoas ou tire o que não for usar. O total lá em cima recalcula na hora.</p>
+    <div class="ajustes">
+      <div class="ajuste">
+        <label>Adultos na viagem</label>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Menos um adulto">−</button>
+          <output id="adultos">6</output>
+          <button type="button" data-step="1" aria-label="Mais um adulto">+</button>
+        </div>
+        <label style="margin-top:16px">Passagem por pessoa (ida e volta)</label>
+        <select id="passagem">
+          <option value="2000">R$ 2.000 · promoção muito boa</option>
+          <option value="2400" selected>R$ 2.400 · menor preço achado</option>
+          <option value="2800">R$ 2.800 · se comprar em cima da hora</option>
+        </select>
+      </div>
+      <div class="ajuste">
+        <label>O que entra na conta</label>
+        <div class="toggle"><span>🍽️ Almoço e jantar fora (1 de cada)</span><label class="switch"><input type="checkbox" id="tRef" checked><span></span></label></div>
+        <div class="toggle"><span>🛡️ Seguro viagem</span><label class="switch"><input type="checkbox" id="tSeg" checked><span></span></label></div>
+        <div class="toggle"><span>🧰 Reserva para imprevistos (5%)</span><label class="switch"><input type="checkbox" id="tRes" checked><span></span></label></div>
+      </div>
+      <div class="ajuste">
+        <label>Trem para Machu Picchu</label>
+        <select id="trem">
+          <option value="150" selected>Expedition · o mais barato (~US$ 150)</option>
+          <option value="220">Vistadome · janelas no teto (~US$ 220)</option>
+        </select>
+        <label style="margin-top:16px">Cotações de hoje</label>
+        <div class="rates">
+          <div><small>1 sol peruano (R$)</small><input type="number" id="sol" step="0.01" value="1.55"></div>
+          <div><small>1 dólar (R$)</small><input type="number" id="dolar" step="0.01" value="5.17"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORÇAMENTO -->
+<section id="orcamento">
+  <div class="wrap">
+    <span class="kicker">Para onde vai o dinheiro</span>
+    <h2>O orçamento por partes</h2>
+    <p class="lead">Toque em cada bloco para ver os itens e como cada valor foi calculado.</p>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<!-- ROTEIRO -->
+<section id="roteiro">
+  <div class="wrap">
+    <span class="kicker">Dia a dia</span>
+    <h2>O roteiro</h2>
+    <p class="lead">Tranquilo nos primeiros dias por causa da altitude (Cusco fica a 3.400 m), com Machu Picchu no meio da viagem.</p>
+    <div class="days" id="days" role="tablist"></div>
+    <div class="day-card">
+      <div class="day-art" id="dayArt"></div>
+      <div class="day-body">
+        <span class="kicker" id="dayKicker"></span>
+        <h3 id="dayTitle"></h3>
+        <ul id="dayList"></ul>
+        <span class="pill" id="dayPill"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACOTE vs POR CONTA -->
+<section id="comparar">
+  <div class="wrap">
+    <span class="kicker">Vale a pena pacote?</span>
+    <h2>Pacote pronto × por conta própria</h2>
+    <p class="lead">Comparando só voo + hospedagem, por pessoa.</p>
+    <div class="compare">
+      <div class="opt best">
+        <h3>🧭 Por conta própria</h3>
+        <div class="p" id="cmpConta">R$ 0</div>
+        <p>Passagem + parte de cada um na casa do Airbnb. Com grupo grande, a casa dividida sai barata e ainda tem cozinha.</p>
+      </div>
+      <div class="opt">
+        <h3>🧳 Pacote de agência</h3>
+        <div class="p">R$ 3.690</div>
+        <p>Voo + hotel com café, 5 noites, julho de 2027, em até 10x (ChicViagens). Mais caro, mas o parcelamento pode ajudar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DICAS -->
+<section id="dicas">
+  <div class="wrap">
+    <span class="kicker">Antes de ir</span>
+    <h2>O que todo mundo precisa saber</h2>
+    <div class="tips">
+      <div class="tip"><div class="ico" style="background:#fde7dc">🪪</div><h3>Só o RG</h3><p>Brasileiro não precisa de visto nem de passaporte para o Peru. Confira se os RGs estão em bom estado — inclusive o do bebê.</p></div>
+      <div class="tip"><div class="ico" style="background:#e4efe7">⛰️</div><h3>Altitude</h3><p>Cusco fica a 3.400 m. No primeiro dia, descanse, ande devagar e tome chá de coca. Leve o pediatra na conversa antes de fechar a viagem.</p></div>
+      <div class="tip"><div class="ico" style="background:#fff1cf">🎟️</div><h3>Machu Picchu esgota</h3><p>Julho é alta temporada. Compre ingresso e trem assim que abrir a venda para as datas.</p></div>
+      <div class="tip"><div class="ico" style="background:#e3ecf7">✈️</div><h3>Caçar passagem</h3><p>Crie alertas no Google Voos e no Kayak para Guarulhos → Cusco. Se alguém tiver pontos Livelo/Azul, dá para voar pela Sky com pontos.</p></div>
+      <div class="tip"><div class="ico" style="background:#f3e4f1">🧥</div><h3>Frio de verdade</h3><p>Em julho as noites chegam perto de 0 °C. Leve casaco pesado e confirme se a casa tem aquecedor.</p></div>
+      <div class="tip"><div class="ico" style="background:#fde7dc">💵</div><h3>Dinheiro</h3><p>A moeda é o sol peruano. Cartão funciona bem em Cusco; leve um pouco de sol em espécie para táxi e feirinhas.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Valores estimados</b> com preços encontrados na internet em dezembro de 2026 para julho de 2027 (Decolar, ViajaNet, PeruRail e Ministério da Cultura do Peru). Os preços reais mudam até a data da compra.</p>
+    <p style="margin-top:10px;opacity:.7">Feito com carinho para a família planejar junto ✨</p>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const st = { adultos:6, passagem:2400, trem:150, ref:true, seg:true, res:true, sol:1.55, dolar:5.17 };
+const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+
+function calc(){
+  const A = st.adultos, S = st.sol, D = st.dolar;
+  const cats = [
+    { nome:'Avião', ico:'✈️', cor:'#c4512b', bg:'#fde7dc', itens:[
+      {n:'Passagem Guarulhos ↔ Cusco', d:`Ida e volta com 1 conexão em Lima · ${brl(st.passagem)} × ${A}`, v:st.passagem*A},
+      {n:'Bebê no colo', d:'Cerca de 10% da tarifa + taxas (até 2 anos)', v:400}
+    ]},
+    { nome:'Machu Picchu', ico:'🏔️', cor:'#2f6b4f', bg:'#e4efe7', itens:[
+      {n:'Trem Ollantaytambo ↔ Águas Calientes', d:`US$ ${st.trem} ida e volta × ${A}`, v:st.trem*D*A},
+      {n:'Ingresso da cidadela', d:`S/ 163 × ${A} (bebê não paga)`, v:163*S*A},
+      {n:'Ônibus até a entrada', d:`US$ 24 ida e volta × ${A}`, v:24*D*A},
+      {n:'Van Cusco ↔ Ollantaytambo', d:`S/ 20 por trecho × ${A} × 2`, v:20*S*A*2}
+    ]},
+    { nome:'Casa', ico:'🏠', cor:'#7a4fb0', bg:'#efe6f8', itens:[
+      {n:'Airbnb em Cusco · 6 noites', d:'~R$ 500/noite + taxas, casa para 7–8 pessoas', v:575*6}
+    ]},
+    { nome:'Comida', ico:'🥘', cor:'#d99a1e', bg:'#fff1cf', itens:[
+      {n:'Mercado para cozinhar em casa', d:`R$ 50 por pessoa/dia × ${A} × 6 dias`, v:50*A*6},
+      {n:'Almoço fora num lugar legal', d:`R$ 60 × ${A}`, v:60*A, off:!st.ref},
+      {n:'Jantar fora num lugar legal', d:`R$ 80 × ${A}`, v:80*A, off:!st.ref},
+      {n:'Lanches e água nos passeios', d:`R$ 60 × ${A}, a viagem toda`, v:60*A}
+    ]},
+    { nome:'Passeios e transporte lá', ico:'🚐', cor:'#2f7fb8', bg:'#e3ecf7', itens:[
+      {n:'Boleto turístico de Cusco', d:`Ruínas de Cusco e do Vale · S/ 130 × ${A}`, v:130*S*A},
+      {n:'Van com motorista no Vale Sagrado', d:'Dia inteiro, grupo todo · S/ 350', v:350*S},
+      {n:'Táxi aeroporto ↔ casa', d:'2 carros, ida e volta · S/ 40 cada', v:40*S*4}
+    ]},
+    { nome:'Daqui até o aeroporto e seguro', ico:'🚗', cor:'#6f645c', bg:'#eee8e1', itens:[
+      {n:'Combustível + pedágio até São Paulo', d:'2 carros · carros ficam com a família', v:800},
+      {n:'Seguro viagem', d:`R$ 150 × ${A+1} pessoas (bebê incluso)`, v:150*(A+1), off:!st.seg}
+    ]}
+  ];
+  let soma = 0;
+  cats.forEach(c => { c.total = c.itens.reduce((s,i)=> s + (i.off?0:i.v), 0); soma += c.total; });
+  const reserva = st.res ? soma*0.05 : 0;
+  if (st.res) cats.push({ nome:'Imprevistos', ico:'🧰', cor:'#9c3a1c', bg:'#fde7dc', itens:[{n:'Reserva de 5%', d:'Gorjetas, remédio para altitude, lembrancinhas, câmbio', v:reserva}], total:reserva });
+  const total = soma + reserva;
+  return { cats, total };
+}
+
+function render(){
+  const { cats, total } = calc();
+  $('total').textContent = brl(total);
+  $('porAdulto').textContent = brl(total / st.adultos);
+  $('adultos').textContent = st.adultos;
+  $('resumo').textContent = `${st.adultos} adultos + bebê · ${brl(st.passagem)} de passagem por pessoa · trem ${st.trem==150?'Expedition':'Vistadome'}. Estimativa com preços de julho de 2027.`;
+  $('cmpConta').textContent = brl(st.passagem + 575*6/st.adultos);
+  const max = Math.max(...cats.map(c=>c.total));
+  const open = [...document.querySelectorAll('.cat[open]')].map(d=>d.dataset.k);
+  $('cats').innerHTML = cats.sort((a,b)=>b.total-a.total).map(c => `
+    <details class="cat" data-k="${c.nome}" ${open.includes(c.nome)?'open':''}>
+      <summary>
+        <div class="ico" style="background:${c.bg}">${c.ico}</div>
+        <div><h3>${c.nome}</h3><div class="bar"><i style="width:${(c.total/max*100).toFixed(1)}%;background:${c.cor}"></i></div></div>
+        <div class="val">${brl(c.total)}<small>${Math.round(c.total/total*100)}% do total</small></div>
+      </summary>
+      <div class="items">${c.itens.map(i=>`<div class="item ${i.off?'off':''}"><div>${i.n}<div class="d">${i.d}</div></div><b>${brl(i.v)}</b></div>`).join('')}</div>
+    </details>`).join('');
+}
+
+document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
+  st.adultos = Math.min(12, Math.max(1, st.adultos + Number(b.dataset.step))); render();
+}));
+$('passagem').onchange = e => { st.passagem = +e.target.value; render(); };
+$('trem').onchange = e => { st.trem = +e.target.value; render(); };
+$('tRef').onchange = e => { st.ref = e.target.checked; render(); };
+$('tSeg').onchange = e => { st.seg = e.target.checked; render(); };
+$('tRes').onchange = e => { st.res = e.target.checked; render(); };
+$('sol').oninput = e => { st.sol = +e.target.value || 0; render(); };
+$('dolar').oninput = e => { st.dolar = +e.target.value || 0; render(); };
+
+/* ---------- ROTEIRO ---------- */
+const art = {
+  aviao:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec5e8"/><stop offset="1" stop-color="#f7d9b0"/></linearGradient></defs><rect width="400" height="260" fill="url(#g1)"/><circle cx="320" cy="60" r="30" fill="#fff3c4"/><ellipse cx="90" cy="70" rx="50" ry="14" fill="#fff" opacity=".9"/><ellipse cx="260" cy="120" rx="60" ry="15" fill="#fff" opacity=".8"/><path d="M0 210 L80 150 L150 200 L240 130 L330 195 L400 160 V260 H0Z" fill="#b9643f"/><path d="M0 235 Q200 205 400 230 V260 H0Z" fill="#2f6b4f"/><g transform="translate(150 80) rotate(-12)"><path d="M0 18 L110 10 Q125 10 125 18 Q125 26 110 26 L0 18Z" fill="#fff"/><path d="M55 16 L35 -14 L50 -14 L80 14Z M55 22 L40 46 L54 46 L80 22Z M8 17 L0 2 L10 2 L22 16Z" fill="#c4512b"/></g><path d="M40 120 q60 -30 120 -20" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="6 8"/></svg>`,
+  cusco:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><rect width="400" height="260" fill="#f7d9b0"/><path d="M0 120 L90 60 L170 110 L260 50 L400 110 V260 H0Z" fill="#c98a5c"/><rect x="40" y="150" width="320" height="110" fill="#e9c9a0"/><rect x="150" y="70" width="100" height="90" fill="#d9b085"/><path d="M150 70 L200 40 L250 70Z" fill="#b9643f"/><rect x="185" y="105" width="30" height="55" rx="15" fill="#8e4528"/><rect x="120" y="85" width="30" height="75" fill="#d9b085"/><path d="M120 85 L135 60 L150 85Z" fill="#9c3a1c"/><rect x="250" y="85" width="30" height="75" fill="#d9b085"/><path d="M250 85 L265 60 L280 85Z" fill="#9c3a1c"/><g fill="#9c3a1c"><rect x="60" y="175" width="22" height="30"/><rect x="100" y="175" width="22" height="30"/><rect x="280" y="175" width="22" height="30"/><rect x="320" y="175" width="22" height="30"/></g><rect x="0" y="230" width="400" height="30" fill="#8e4528"/><circle cx="330" cy="45" r="22" fill="#fff3c4"/></svg>`,
+  vale:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><rect width="400" height="260" fill="#cfe6f0"/><path d="M0 130 L100 50 L190 120 L290 40 L400 120 V260 H0Z" fill="#6e9a72"/><path d="M290 40 L312 60 L298 58 L282 66 L272 56Z" fill="#fff"/><g fill="#4f8256"><path d="M0 170 h400 v12 h-400z"/><path d="M20 190 h360 v12 h-360z"/><path d="M40 210 h320 v12 h-320z"/></g><g fill="#3d6b45"><path d="M0 182 h400 v8 h-400z"/><path d="M20 202 h360 v8 h-360z"/><path d="M40 222 h320 v8 h-320z"/></g><path d="M0 240 Q200 225 400 245 V260 H0Z" fill="#2f6b4f"/><path d="M150 260 Q190 230 260 240 T400 235" stroke="#8ec5e8" stroke-width="10" fill="none"/></svg>`,
+  machu:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ea"/><stop offset="1" stop-color="#e9f3e6"/></linearGradient></defs><rect width="400" height="260" fill="url(#g2)"/><path d="M230 260 L260 70 Q290 30 315 70 L360 260Z" fill="#3d6b45"/><path d="M250 120 Q290 95 330 125" stroke="#2f5a39" stroke-width="3" fill="none"/><path d="M0 260 L60 150 L140 130 L220 160 L260 260Z" fill="#5d8a5f"/><g fill="#d9c6a5"><rect x="60" y="170" width="40" height="18"/><rect x="105" y="160" width="40" height="28"/><rect x="150" y="170" width="40" height="18"/><rect x="80" y="195" width="50" height="16"/><rect x="140" y="195" width="50" height="16"/></g><g fill="#8e7a5b"><path d="M60 170 L80 158 L100 170Z"/><path d="M105 160 L125 146 L145 160Z"/><path d="M150 170 L170 158 L190 170Z"/></g><ellipse cx="80" cy="60" rx="60" ry="16" fill="#fff" opacity=".85"/><ellipse cx="300" cy="40" rx="45" ry="12" fill="#fff" opacity=".7"/></svg>`,
+  ruinas:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><rect width="400" height="260" fill="#f6dfb8"/><circle cx="80" cy="60" r="28" fill="#fff3c4"/><path d="M0 150 Q200 110 400 150 V260 H0Z" fill="#8fb57a"/><g stroke="#7d6a52" stroke-width="2"><path d="M30 200 L80 140 L140 200 L200 140 L260 200 L320 140 L370 200" fill="none" stroke="#a89377" stroke-width="40" stroke-linejoin="miter"/></g><g fill="#7d6a52" opacity=".5"><rect x="60" y="160" width="20" height="10"/><rect x="180" y="160" width="20" height="10"/><rect x="300" y="160" width="20" height="10"/></g><path d="M0 230 h400 v30 h-400z" fill="#5d8a5f"/><g transform="translate(300 200)"><ellipse cx="0" cy="10" rx="18" ry="12" fill="#fff"/><rect x="10" y="-14" width="8" height="22" rx="4" fill="#fff"/><circle cx="16" cy="-16" r="7" fill="#fff"/><rect x="-12" y="18" width="4" height="12" fill="#fff"/><rect x="6" y="18" width="4" height="12" fill="#fff"/></g></svg>`,
+  feira:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><rect width="400" height="260" fill="#fbe7cf"/><g><rect x="20" y="90" width="110" height="110" fill="#c4512b"/><rect x="145" y="90" width="110" height="110" fill="#2f7fb8"/><rect x="270" y="90" width="110" height="110" fill="#d99a1e"/></g><g fill="#fff" opacity=".9"><path d="M20 90 L75 50 L130 90Z"/><path d="M145 90 L200 50 L255 90Z"/><path d="M270 90 L325 50 L380 90Z"/></g><g stroke="#fff" stroke-width="5" opacity=".7"><path d="M20 120 h110 M20 150 h110 M20 180 h110"/><path d="M145 125 l20 20 l20 -20 l20 20 l20 -20 l20 20"/><path d="M270 120 h110 M270 160 h110"/></g><rect x="0" y="200" width="400" height="60" fill="#9c3a1c"/><g fill="#f2b33d"><circle cx="60" cy="225" r="10"/><circle cx="90" cy="230" r="8"/><circle cx="200" cy="228" r="10"/><circle cx="320" cy="226" r="9"/></g></svg>`
+};
+const dias = [
+  {d:'Qua 14',k:'Dia 1 · chegada',t:'Rumo a Cusco',a:'aviao',l:['Saída de Guarulhos de manhã cedo, conexão em Lima','Chegada em Cusco à tarde e táxi até a casa','Resto do dia de descanso para acostumar com a altitude','Jantar leve feito em casa e chá de coca'],p:'Dia leve · sem passeio'},
+  {d:'Qui 15',k:'Dia 2 · centro',t:'Cusco a pé, sem pressa',a:'cusco',l:['Praça de Armas e Catedral','Mercado de San Pedro: frutas, sucos e almoço barato','Qorikancha, o templo do sol inca','Voltar cedo para casa e descansar'],p:'Caminhada curta'},
+  {d:'Sex 16',k:'Dia 3 · Vale Sagrado',t:'Van pelo Vale Sagrado',a:'vale',l:['Van com motorista só para o grupo','Feirinha e ruínas de Pisac','Almoço fora num lugar legal em Urubamba 🍽️','Ollantaytambo no fim da tarde'],p:'Almoço fora do dia'},
+  {d:'Sáb 17',k:'Dia 4 · o grande dia',t:'Machu Picchu',a:'machu',l:['Van de madrugada até Ollantaytambo','Trem até Águas Calientes (cerca de 1h30)','Ônibus até a entrada e visita à cidadela','Almoço simples em Águas Calientes e trem de volta'],p:'Dia longo · levar lanche e casaco'},
+  {d:'Dom 18',k:'Dia 5 · ruínas',t:'Sacsayhuamán e arredores',a:'ruinas',l:['Ruínas logo acima de Cusco, com vista da cidade','Lhamas e alpacas para fotos','Mirante do Cristo Branco','Jantar fora num lugar legal 🍽️'],p:'Jantar fora do dia'},
+  {d:'Seg 19',k:'Dia 6 · livre',t:'Compras e descanso',a:'feira',l:['Feirinhas de artesanato: casacos de alpaca, mantas, lembrancinhas','Bairro de San Blas e suas ruas de pedra','Arrumar as malas com calma'],p:'Dia livre'},
+  {d:'Ter 20',k:'Dia 7 · volta',t:'De volta para casa',a:'aviao',l:['Táxi até o aeroporto de Cusco','Voo com conexão em Lima','Família busca no aeroporto em São Paulo'],p:'Até a próxima, Peru! 👋'}
+];
+function showDay(i){
+  document.querySelectorAll('.day-btn').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-selected',i===j)});
+  const x = dias[i];
+  $('dayArt').innerHTML = art[x.a];
+  $('dayKicker').textContent = x.k;
+  $('dayTitle').textContent = x.t;
+  $('dayList').innerHTML = x.l.map(s=>`<li>${s}</li>`).join('');
+  $('dayPill').textContent = x.p;
+}
+$('days').innerHTML = dias.map((x,i)=>`<button class="day-btn" role="tab" onclick="showDay(${i})"><span>${x.d.split(' ')[0]}</span><b>${x.d.split(' ')[1]}</b></button>`).join('');
+
+render(); showDay(0);
+</script>
+</body>
+</html>
