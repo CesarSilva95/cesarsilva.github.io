@@ -22,8 +22,37 @@
   .wrap{max-width:980px;margin:0 auto;padding:0 20px}
 
   /* HERO */
-  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#f9d9a8 0%,#f4b47a 45%,#e08455 100%);color:#fff;padding:56px 0 0}
-  .hero .sun{position:absolute;right:12%;top:40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fff4cf 0%,#ffd56b 60%,rgba(255,213,107,0) 72%)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(30,20,15,.7) 0%,rgba(30,20,15,.45) 55%,rgba(120,45,20,.45) 100%),url(fotos/huayna.jpg) center 35%/cover;color:#fff;padding:72px 0 0;min-height:540px}
+  .hero .sun{display:none}
+  .hero .credit{position:absolute;right:14px;bottom:70px;font-size:11px;opacity:.75;z-index:2}
+
+  /* LUGARES */
+  .places{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:22px}
+  .place{background:var(--card);border:1px solid var(--linha);border-radius:22px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;transition:transform .2s,box-shadow .2s}
+  .place:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(42,31,26,.12)}
+  .place .ph{aspect-ratio:4/3;background:#ddd center/cover;position:relative}
+  .place .badge{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);color:var(--tinta);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+  .place .badge.extra{background:var(--sol)}
+  .place .tx{padding:16px 18px 18px}
+  .place h3{font-size:21px;margin-bottom:6px}
+  .place p{color:var(--cinza);font-size:14px}
+  .place .cost{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--verde)}
+  /* LIGHTBOX */
+  .lb{position:fixed;inset:0;background:rgba(20,14,10,.82);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .lb.on{display:flex}
+  .lb-card{background:var(--card);border-radius:24px;overflow:hidden;max-width:760px;width:100%;max-height:92vh;overflow-y:auto}
+  .lb-card img{width:100%;display:block;max-height:58vh;object-fit:cover}
+  .lb-body{padding:22px 24px 26px}
+  .lb-body h3{font-size:28px;margin-bottom:8px}
+  .lb-body ul{margin:12px 0 0 18px;color:var(--tinta)}
+  .lb-body li{margin:6px 0}
+  .lb-body .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .lb-body .meta span{background:var(--verde-l);color:var(--verde);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+  .lb-body small{display:block;margin-top:14px;color:var(--cinza);font-size:11px}
+  .lb-close{position:sticky;top:10px;float:right;margin:10px 10px -50px 0;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.95);font-size:22px;cursor:pointer;z-index:2}
+  .day-photo{width:100%;height:100%;min-height:260px;object-fit:cover;display:block}
+  .day-art{position:relative}
+  .day-art small{position:absolute;right:8px;bottom:6px;color:#fff;font-size:10px;opacity:.8;text-shadow:0 1px 3px #000}
   .hero .wrap{position:relative;z-index:2}
   .tag{display:inline-block;background:rgba(42,31,26,.25);backdrop-filter:blur(4px);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em}
   .hero h1{font-size:clamp(38px,8vw,72px);margin:14px 0 10px;text-shadow:0 2px 18px rgba(120,40,10,.25)}
@@ -143,6 +172,7 @@
       <span class="chip">🏠 Casa no Airbnb</span>
     </div>
   </div>
+  <span class="credit">Machu Picchu ao amanhecer · foto Allard Schmidt (domínio público)</span>
   <svg class="mountains" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
     <path fill="#b9643f" d="M0 170 L120 90 L210 150 L330 40 L450 140 L560 70 L690 160 L820 60 L960 150 L1080 80 L1210 150 L1330 70 L1440 130 V260 H0Z"/>
     <path fill="#fff" opacity=".85" d="M330 40 L355 62 L340 60 L322 70 L310 58Z M820 60 L845 82 L828 80 L812 90 L800 78Z M1330 70 L1352 90 L1338 88 L1322 96 L1312 86Z"/>
@@ -163,6 +193,31 @@
       <div class="mid" id="porAdulto">R$ 0</div>
     </div>
     <div class="note" id="resumo">Estimativa com preços encontrados na internet para julho de 2027.</div>
+  </div>
+</div>
+
+<!-- LUGARES -->
+<section id="lugares">
+  <div class="wrap">
+    <span class="kicker">O que a gente vai ver</span>
+    <h2>Os lugares da viagem</h2>
+    <p class="lead">Fotos reais de cada parada do roteiro. Toque em um lugar para ver o que fazer lá e quanto custa.</p>
+    <div class="places" id="places"></div>
+  </div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <div class="lb-card">
+    <button class="lb-close" id="lbClose" aria-label="Fechar">×</button>
+    <img id="lbImg" alt="">
+    <div class="lb-body">
+      <span class="kicker" id="lbKicker"></span>
+      <h3 id="lbTitle"></h3>
+      <p id="lbText" style="color:var(--cinza)"></p>
+      <ul id="lbList"></ul>
+      <div class="meta" id="lbMeta"></div>
+      <small id="lbCredit"></small>
+    </div>
   </div>
 </div>
 
@@ -278,6 +333,7 @@
 <footer>
   <div class="wrap">
     <p><b>Valores estimados</b> com preços encontrados na internet em dezembro de 2026 para julho de 2027 (Decolar, ViajaNet, PeruRail e Ministério da Cultura do Peru). Os preços reais mudam até a data da compra.</p>
+    <p style="margin-top:10px;opacity:.8">Fotos: Wikimedia Commons, sob licenças Creative Commons (autores indicados em cada foto).</p>
     <p style="margin-top:10px;opacity:.7">Feito com carinho para a família planejar junto ✨</p>
   </div>
 </footer>
@@ -358,28 +414,71 @@ $('tRes').onchange = e => { st.res = e.target.checked; render(); };
 $('sol').oninput = e => { st.sol = +e.target.value || 0; render(); };
 $('dolar').oninput = e => { st.dolar = +e.target.value || 0; render(); };
 
-/* ---------- ROTEIRO ---------- */
-const art = {
-  aviao:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec5e8"/><stop offset="1" stop-color="#f7d9b0"/></linearGradient></defs><rect width="400" height="260" fill="url(#g1)"/><circle cx="320" cy="60" r="30" fill="#fff3c4"/><ellipse cx="90" cy="70" rx="50" ry="14" fill="#fff" opacity=".9"/><ellipse cx="260" cy="120" rx="60" ry="15" fill="#fff" opacity=".8"/><path d="M0 210 L80 150 L150 200 L240 130 L330 195 L400 160 V260 H0Z" fill="#b9643f"/><path d="M0 235 Q200 205 400 230 V260 H0Z" fill="#2f6b4f"/><g transform="translate(150 80) rotate(-12)"><path d="M0 18 L110 10 Q125 10 125 18 Q125 26 110 26 L0 18Z" fill="#fff"/><path d="M55 16 L35 -14 L50 -14 L80 14Z M55 22 L40 46 L54 46 L80 22Z M8 17 L0 2 L10 2 L22 16Z" fill="#c4512b"/></g><path d="M40 120 q60 -30 120 -20" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="6 8"/></svg>`,
-  cusco:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><rect width="400" height="260" fill="#f7d9b0"/><path d="M0 120 L90 60 L170 110 L260 50 L400 110 V260 H0Z" fill="#c98a5c"/><rect x="40" y="150" width="320" height="110" fill="#e9c9a0"/><rect x="150" y="70" width="100" height="90" fill="#d9b085"/><path d="M150 70 L200 40 L250 70Z" fill="#b9643f"/><rect x="185" y="105" width="30" height="55" rx="15" fill="#8e4528"/><rect x="120" y="85" width="30" height="75" fill="#d9b085"/><path d="M120 85 L135 60 L150 85Z" fill="#9c3a1c"/><rect x="250" y="85" width="30" height="75" fill="#d9b085"/><path d="M250 85 L265 60 L280 85Z" fill="#9c3a1c"/><g fill="#9c3a1c"><rect x="60" y="175" width="22" height="30"/><rect x="100" y="175" width="22" height="30"/><rect x="280" y="175" width="22" height="30"/><rect x="320" y="175" width="22" height="30"/></g><rect x="0" y="230" width="400" height="30" fill="#8e4528"/><circle cx="330" cy="45" r="22" fill="#fff3c4"/></svg>`,
-  vale:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><rect width="400" height="260" fill="#cfe6f0"/><path d="M0 130 L100 50 L190 120 L290 40 L400 120 V260 H0Z" fill="#6e9a72"/><path d="M290 40 L312 60 L298 58 L282 66 L272 56Z" fill="#fff"/><g fill="#4f8256"><path d="M0 170 h400 v12 h-400z"/><path d="M20 190 h360 v12 h-360z"/><path d="M40 210 h320 v12 h-320z"/></g><g fill="#3d6b45"><path d="M0 182 h400 v8 h-400z"/><path d="M20 202 h360 v8 h-360z"/><path d="M40 222 h320 v8 h-320z"/></g><path d="M0 240 Q200 225 400 245 V260 H0Z" fill="#2f6b4f"/><path d="M150 260 Q190 230 260 240 T400 235" stroke="#8ec5e8" stroke-width="10" fill="none"/></svg>`,
-  machu:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ea"/><stop offset="1" stop-color="#e9f3e6"/></linearGradient></defs><rect width="400" height="260" fill="url(#g2)"/><path d="M230 260 L260 70 Q290 30 315 70 L360 260Z" fill="#3d6b45"/><path d="M250 120 Q290 95 330 125" stroke="#2f5a39" stroke-width="3" fill="none"/><path d="M0 260 L60 150 L140 130 L220 160 L260 260Z" fill="#5d8a5f"/><g fill="#d9c6a5"><rect x="60" y="170" width="40" height="18"/><rect x="105" y="160" width="40" height="28"/><rect x="150" y="170" width="40" height="18"/><rect x="80" y="195" width="50" height="16"/><rect x="140" y="195" width="50" height="16"/></g><g fill="#8e7a5b"><path d="M60 170 L80 158 L100 170Z"/><path d="M105 160 L125 146 L145 160Z"/><path d="M150 170 L170 158 L190 170Z"/></g><ellipse cx="80" cy="60" rx="60" ry="16" fill="#fff" opacity=".85"/><ellipse cx="300" cy="40" rx="45" ry="12" fill="#fff" opacity=".7"/></svg>`,
-  ruinas:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><rect width="400" height="260" fill="#f6dfb8"/><circle cx="80" cy="60" r="28" fill="#fff3c4"/><path d="M0 150 Q200 110 400 150 V260 H0Z" fill="#8fb57a"/><g stroke="#7d6a52" stroke-width="2"><path d="M30 200 L80 140 L140 200 L200 140 L260 200 L320 140 L370 200" fill="none" stroke="#a89377" stroke-width="40" stroke-linejoin="miter"/></g><g fill="#7d6a52" opacity=".5"><rect x="60" y="160" width="20" height="10"/><rect x="180" y="160" width="20" height="10"/><rect x="300" y="160" width="20" height="10"/></g><path d="M0 230 h400 v30 h-400z" fill="#5d8a5f"/><g transform="translate(300 200)"><ellipse cx="0" cy="10" rx="18" ry="12" fill="#fff"/><rect x="10" y="-14" width="8" height="22" rx="4" fill="#fff"/><circle cx="16" cy="-16" r="7" fill="#fff"/><rect x="-12" y="18" width="4" height="12" fill="#fff"/><rect x="6" y="18" width="4" height="12" fill="#fff"/></g></svg>`,
-  feira:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><rect width="400" height="260" fill="#fbe7cf"/><g><rect x="20" y="90" width="110" height="110" fill="#c4512b"/><rect x="145" y="90" width="110" height="110" fill="#2f7fb8"/><rect x="270" y="90" width="110" height="110" fill="#d99a1e"/></g><g fill="#fff" opacity=".9"><path d="M20 90 L75 50 L130 90Z"/><path d="M145 90 L200 50 L255 90Z"/><path d="M270 90 L325 50 L380 90Z"/></g><g stroke="#fff" stroke-width="5" opacity=".7"><path d="M20 120 h110 M20 150 h110 M20 180 h110"/><path d="M145 125 l20 20 l20 -20 l20 20 l20 -20 l20 20"/><path d="M270 120 h110 M270 160 h110"/></g><rect x="0" y="200" width="400" height="60" fill="#9c3a1c"/><g fill="#f2b33d"><circle cx="60" cy="225" r="10"/><circle cx="90" cy="230" r="8"/><circle cx="200" cy="228" r="10"/><circle cx="320" cy="226" r="9"/></g></svg>`
+/* ---------- FOTOS ---------- */
+const F = {
+  huayna:{c:'Allard Schmidt · domínio público'},
+  machu:{c:'Draceane · CC BY-SA 4.0'},
+  praca:{c:'Joachim Pietsch / MrPanyGoff · CC BY-SA 2.0'},
+  catedral:{c:'PoolPs · CC BY-SA 4.0'},
+  qorikancha:{c:'Diego Delso · CC BY-SA 4.0'},
+  pisac:{c:'Pavel Špindler · CC BY 3.0'},
+  ollanta:{c:'Flashpacker Travelguide · CC BY-SA 2.0'},
+  vale:{c:'Charles Gadbois · CC BY 3.0'},
+  trem:{c:'Leon Petrosyan · CC BY-SA 3.0'},
+  aguas:{c:'Diego Delso · CC BY-SA 4.0'},
+  sacsay:{c:'Diego Delso · CC BY-SA 4.0'},
+  moray:{c:'McKay Savage · CC BY 2.0'}
 };
+const foto = k => `fotos/${k}.jpg`;
+
+/* ---------- LUGARES ---------- */
+const lugares = [
+  {f:'machu',n:'Machu Picchu',k:'Dia 4 · sábado',b:'O grande dia',t:'A cidade perdida dos incas, no alto de uma montanha cercada de picos verdes. É o motivo da viagem.',l:['Visita à cidadela pelo circuito tradicional (cerca de 2h30)','Vista clássica de cima, com a montanha Huayna Picchu ao fundo','Lhamas soltas andando entre as ruínas','Melhor luz de manhã, quando a neblina vai abrindo'],m:['Ingresso S/ 163 (~R$ 253)','Bebê não paga','Já está no orçamento']},
+  {f:'trem',n:'Trem pelo vale',k:'Dia 4 · sábado',b:'Passeio em si',t:'O trem desce o vale colado no rio Urubamba, entre paredões de montanha. A viagem já é um passeio.',l:['Sai de Ollantaytambo, cerca de 1h30 até Águas Calientes','Classe Expedition, a mais barata, com janelas grandes','Sentar do lado esquerdo na ida para ver o rio'],m:['~US$ 150 ida e volta','Já está no orçamento']},
+  {f:'aguas',n:'Águas Calientes',k:'Dia 4 · sábado',b:'Pé da montanha',t:'Vilarejo no fundo do vale, de onde saem os ônibus para Machu Picchu. Bom para almoçar antes do trem de volta.',l:['Ônibus de 25 minutos até a entrada da cidadela','Mercadinho com almoço barato (menu do dia ~S/ 20)','Feirinha de artesanato perto da estação'],m:['Ônibus US$ 24 ida e volta','Já está no orçamento']},
+  {f:'praca',n:'Centro de Cusco',k:'Dias 1, 2 e 6',b:'Onde vamos ficar',t:'A antiga capital inca, cheia de casarões coloniais em cima de muros de pedra. A Praça de Armas é o coração da cidade.',l:['Praça de Armas, de dia e iluminada à noite','Mercado de San Pedro: sucos, frutas e almoço barato','Ruas de pedra do bairro de San Blas','Feirinhas de casaco e manta de alpaca'],m:['Grátis para passear','Casa fica perto da praça']},
+  {f:'catedral',n:'Catedral de Cusco',k:'Dia 2 · quinta',b:'Na praça',t:'A catedral enorme da Praça de Armas, construída pelos espanhóis em cima de um palácio inca.',l:['Fachada e escadaria na praça (grátis)','Por dentro: altares de prata e pinturas da escola cusquenha'],m:['Fachada grátis','Entrada paga à parte, opcional']},
+  {f:'qorikancha',n:'Qorikancha',k:'Dia 6 · segunda',b:'Templo do Sol',t:'O templo mais importante dos incas, que era coberto de ouro. Os espanhóis construíram um convento por cima, e dá para ver as duas épocas juntas.',l:['Muros incas perfeitos, sem argamassa','Jardim com vista da cidade','Fica a poucas quadras da praça, a pé'],m:['Entrada à parte (~S/ 20)','Opcional']},
+  {f:'sacsay',n:'Sacsayhuamán',k:'Dia 5 · domingo',b:'Pedras gigantes',t:'Fortaleza inca logo acima de Cusco, com pedras de várias toneladas encaixadas sem nenhuma fresta.',l:['Muralhas em zigue-zague para fotos incríveis','Vista de Cusco inteira lá de cima','Pertinho do Cristo Branco, outro mirante'],m:['Entra no boleto turístico','Já está no orçamento']},
+  {f:'pisac',n:'Pisac',k:'Dia 3 · sexta',b:'Vale Sagrado',t:'Cidadezinha no Vale Sagrado com uma feira de artesanato famosa e ruínas em terraços no alto do morro.',l:['Feira de artesanato colorida na praça','Ruínas com terraços de cultivo incas','Vista do vale e do rio lá de cima'],m:['Entra no boleto turístico','Van do grupo no orçamento']},
+  {f:'ollanta',n:'Ollantaytambo',k:'Dia 3 · sexta',b:'Vale Sagrado',t:'Vilarejo inca ainda habitado, com ruas de pedra originais e uma fortaleza em terraços encostada na montanha.',l:['Subir os terraços da fortaleza','Andar pelas ruelas incas com canais de água','É daqui que sai o trem para Machu Picchu'],m:['Entra no boleto turístico','Van do grupo no orçamento']},
+  {f:'vale',n:'Vale Sagrado',k:'Dia 3 · sexta',b:'Paisagem',t:'O vale do rio Urubamba, mais baixo e mais quente que Cusco, com plantações, montanhas e vilarejos pelo caminho.',l:['Paradas em mirantes ao longo da estrada','Almoço fora num restaurante bonito em Urubamba','Mais baixo que Cusco: bom para a altitude'],m:['Almoço fora no orçamento']},
+  {f:'moray',n:'Moray',k:'Extra opcional',b:'Se der tempo',extra:true,t:'Anfiteatros circulares de terraços que os incas usavam como laboratório de plantio. Uma das paisagens mais diferentes do Peru.',l:['Dá para encaixar no dia do Vale Sagrado','Combina com as salineiras de Maras, ali do lado'],m:['Entra no boleto turístico','Aumenta o dia da van']}
+];
+$('places').innerHTML = lugares.map((p,i)=>`
+  <button class="place" type="button" onclick="openLb(${i})">
+    <div class="ph" style="background-image:url(${foto(p.f)})"><span class="badge ${p.extra?'extra':''}">${p.k}</span></div>
+    <div class="tx"><h3>${p.n}</h3><p>${p.t}</p><span class="cost">${p.m[0]} →</span></div>
+  </button>`).join('');
+function openLb(i){
+  const p = lugares[i];
+  $('lbImg').src = foto(p.f); $('lbImg').alt = p.n;
+  $('lbKicker').textContent = `${p.k} · ${p.b}`;
+  $('lbTitle').textContent = p.n; $('lbText').textContent = p.t;
+  $('lbList').innerHTML = p.l.map(s=>`<li>${s}</li>`).join('');
+  $('lbMeta').innerHTML = p.m.map(s=>`<span>${s}</span>`).join('');
+  $('lbCredit').textContent = 'Foto: ' + F[p.f].c + ' · Wikimedia Commons';
+  $('lb').classList.add('on'); document.body.style.overflow='hidden';
+}
+function closeLb(){ $('lb').classList.remove('on'); document.body.style.overflow=''; }
+$('lbClose').onclick = closeLb;
+$('lb').addEventListener('click', e => { if (e.target.id==='lb') closeLb(); });
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeLb(); });
+
+/* ---------- ROTEIRO ---------- */
 const dias = [
-  {d:'Qua 14',k:'Dia 1 · chegada',t:'Rumo a Cusco',a:'aviao',l:['Saída de Guarulhos de manhã cedo, conexão em Lima','Chegada em Cusco à tarde e táxi até a casa','Resto do dia de descanso para acostumar com a altitude','Jantar leve feito em casa e chá de coca'],p:'Dia leve · sem passeio'},
-  {d:'Qui 15',k:'Dia 2 · centro',t:'Cusco a pé, sem pressa',a:'cusco',l:['Praça de Armas e Catedral','Mercado de San Pedro: frutas, sucos e almoço barato','Qorikancha, o templo do sol inca','Voltar cedo para casa e descansar'],p:'Caminhada curta'},
-  {d:'Sex 16',k:'Dia 3 · Vale Sagrado',t:'Van pelo Vale Sagrado',a:'vale',l:['Van com motorista só para o grupo','Feirinha e ruínas de Pisac','Almoço fora num lugar legal em Urubamba 🍽️','Ollantaytambo no fim da tarde'],p:'Almoço fora do dia'},
-  {d:'Sáb 17',k:'Dia 4 · o grande dia',t:'Machu Picchu',a:'machu',l:['Van de madrugada até Ollantaytambo','Trem até Águas Calientes (cerca de 1h30)','Ônibus até a entrada e visita à cidadela','Almoço simples em Águas Calientes e trem de volta'],p:'Dia longo · levar lanche e casaco'},
-  {d:'Dom 18',k:'Dia 5 · ruínas',t:'Sacsayhuamán e arredores',a:'ruinas',l:['Ruínas logo acima de Cusco, com vista da cidade','Lhamas e alpacas para fotos','Mirante do Cristo Branco','Jantar fora num lugar legal 🍽️'],p:'Jantar fora do dia'},
-  {d:'Seg 19',k:'Dia 6 · livre',t:'Compras e descanso',a:'feira',l:['Feirinhas de artesanato: casacos de alpaca, mantas, lembrancinhas','Bairro de San Blas e suas ruas de pedra','Arrumar as malas com calma'],p:'Dia livre'},
-  {d:'Ter 20',k:'Dia 7 · volta',t:'De volta para casa',a:'aviao',l:['Táxi até o aeroporto de Cusco','Voo com conexão em Lima','Família busca no aeroporto em São Paulo'],p:'Até a próxima, Peru! 👋'}
+  {d:'Qua 14',k:'Dia 1 · chegada',t:'Rumo a Cusco',f:'praca',l:['Saída de Guarulhos de manhã cedo, conexão em Lima','Chegada em Cusco à tarde e táxi até a casa','Resto do dia de descanso para acostumar com a altitude','Jantar leve feito em casa e chá de coca'],p:'Dia leve · sem passeio'},
+  {d:'Qui 15',k:'Dia 2 · centro',t:'Cusco a pé, sem pressa',f:'catedral',l:['Praça de Armas e fachada da Catedral','Mercado de San Pedro: frutas, sucos e almoço barato','Ruas de pedra do bairro de San Blas','Voltar cedo para casa e descansar'],p:'Caminhada curta'},
+  {d:'Sex 16',k:'Dia 3 · Vale Sagrado',t:'Van pelo Vale Sagrado',f:'ollanta',l:['Van com motorista só para o grupo','Feirinha e ruínas de Pisac','Almoço fora num lugar legal em Urubamba 🍽️','Ollantaytambo no fim da tarde'],p:'Almoço fora do dia'},
+  {d:'Sáb 17',k:'Dia 4 · o grande dia',t:'Machu Picchu',f:'machu',l:['Van de madrugada até Ollantaytambo','Trem até Águas Calientes (cerca de 1h30)','Ônibus até a entrada e visita à cidadela','Almoço simples em Águas Calientes e trem de volta'],p:'Dia longo · levar lanche e casaco'},
+  {d:'Dom 18',k:'Dia 5 · ruínas',t:'Sacsayhuamán e arredores',f:'sacsay',l:['Fortaleza das pedras gigantes, logo acima de Cusco','Lhamas e alpacas para fotos','Mirante do Cristo Branco','Jantar fora num lugar legal 🍽️'],p:'Jantar fora do dia'},
+  {d:'Seg 19',k:'Dia 6 · livre',t:'Templo do Sol e compras',f:'qorikancha',l:['Qorikancha, o templo inca que era coberto de ouro','Feirinhas de artesanato: casacos de alpaca, mantas, lembrancinhas','Arrumar as malas com calma'],p:'Dia livre'},
+  {d:'Ter 20',k:'Dia 7 · volta',t:'De volta para casa',f:'vale',l:['Táxi até o aeroporto de Cusco','Voo com conexão em Lima','Família busca no aeroporto em São Paulo'],p:'Até a próxima, Peru! 👋'}
 ];
 function showDay(i){
   document.querySelectorAll('.day-btn').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-selected',i===j)});
   const x = dias[i];
-  $('dayArt').innerHTML = art[x.a];
+  $('dayArt').innerHTML = `<img class="day-photo" src="${foto(x.f)}" alt="${x.t}"><small>${F[x.f].c}</small>`;
   $('dayKicker').textContent = x.k;
   $('dayTitle').textContent = x.t;
   $('dayList').innerHTML = x.l.map(s=>`<li>${s}</li>`).join('');
@@ -388,6 +487,7 @@ function showDay(i){
 $('days').innerHTML = dias.map((x,i)=>`<button class="day-btn" role="tab" onclick="showDay(${i})"><span>${x.d.split(' ')[0]}</span><b>${x.d.split(' ')[1]}</b></button>`).join('');
 
 render(); showDay(0);
+
 </script>
 </body>
 </html>
