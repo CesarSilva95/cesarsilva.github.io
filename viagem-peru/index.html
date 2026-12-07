@@ -168,7 +168,7 @@
     <p class="sub">Sete dias entre montanhas, ruínas incas e a cidade perdida de Machu Picchu. Veja os lugares, o roteiro dia a dia e, no fim, quanto fica.</p>
     <div class="chips">
       <span class="chip">📅 Qua 14 → Ter 20 de julho</span>
-      <span class="chip">👨‍👩‍👧 6 adultos + bebê no colo</span>
+      <span class="chip">👨‍👩‍👧 6 adultos + Laura (2 anos e meio)</span>
       <span class="chip">🏠 Casa no Airbnb</span>
     </div>
   </div>
@@ -317,7 +317,7 @@
     <span class="kicker">Antes de ir</span>
     <h2>O que todo mundo precisa saber</h2>
     <div class="tips">
-      <div class="tip"><div class="ico" style="background:#fde7dc">🪪</div><h3>Só o RG</h3><p>Brasileiro não precisa de visto nem de passaporte para o Peru. Confira se os RGs estão em bom estado — inclusive o do bebê.</p></div>
+      <div class="tip"><div class="ico" style="background:#fde7dc">🪪</div><h3>Só o RG</h3><p>Brasileiro não precisa de visto nem de passaporte para o Peru. Confira se os RGs estão em bom estado — inclusive o da Laura.</p></div>
       <div class="tip"><div class="ico" style="background:#e4efe7">⛰️</div><h3>Altitude</h3><p>Cusco fica a 3.400 m. No primeiro dia, descanse, ande devagar e tome chá de coca. Leve o pediatra na conversa antes de fechar a viagem.</p></div>
       <div class="tip"><div class="ico" style="background:#fff1cf">🎟️</div><h3>Machu Picchu esgota</h3><p>Julho é alta temporada. Compre ingresso e trem assim que abrir a venda para as datas.</p></div>
       <div class="tip"><div class="ico" style="background:#e3ecf7">✈️</div><h3>Caçar passagem</h3><p>Crie alertas no Google Voos e no Kayak para Guarulhos → Cusco. Se alguém tiver pontos Livelo/Azul, dá para voar pela Sky com pontos.</p></div>
@@ -345,11 +345,11 @@ function calc(){
   const cats = [
     { nome:'Avião', ico:'✈️', cor:'#c4512b', bg:'#fde7dc', itens:[
       {n:'Passagem Guarulhos ↔ Cusco', d:`Ida e volta com 1 conexão em Lima · ${brl(st.passagem)} × ${A}`, v:st.passagem*A},
-      {n:'Bebê no colo', d:'Cerca de 10% da tarifa + taxas (até 2 anos)', v:400}
+      {n:'Passagem da Laura (2 anos e meio)', d:`Com mais de 2 anos já paga assento próprio · ${brl(st.passagem)}`, v:st.passagem}
     ]},
     { nome:'Machu Picchu', ico:'🏔️', cor:'#2f6b4f', bg:'#e4efe7', itens:[
       {n:'Trem Ollantaytambo ↔ Águas Calientes', d:`US$ ${st.trem} ida e volta × ${A}`, v:st.trem*D*A},
-      {n:'Ingresso da cidadela', d:`S/ 163 × ${A} (bebê não paga)`, v:163*S*A},
+      {n:'Ingresso da cidadela', d:`S/ 163 × ${A} (menor de 3 anos não paga)`, v:163*S*A},
       {n:'Ônibus até a entrada', d:`US$ 24 ida e volta × ${A}`, v:24*D*A},
       {n:'Van Cusco ↔ Ollantaytambo', d:`S/ 20 por trecho × ${A} × 2`, v:20*S*A*2}
     ]},
@@ -369,7 +369,7 @@ function calc(){
     ]},
     { nome:'Daqui até o aeroporto e seguro', ico:'🚗', cor:'#6f645c', bg:'#eee8e1', itens:[
       {n:'Combustível + pedágio até São Paulo', d:'2 carros · carros ficam com a família', v:800},
-      {n:'Seguro viagem', d:`R$ 150 × ${A+1} pessoas (bebê incluso)`, v:150*(A+1), off:!st.seg}
+      {n:'Seguro viagem', d:`R$ 150 × ${A+1} pessoas (Laura inclusa)`, v:150*(A+1), off:!st.seg}
     ]}
   ];
   let soma = 0;
@@ -385,7 +385,7 @@ function render(){
   $('total').textContent = brl(total);
   $('porAdulto').textContent = brl(total / st.adultos);
   $('adultos').textContent = st.adultos;
-  $('resumo').textContent = `${st.adultos} adultos + bebê · ${brl(st.passagem)} de passagem por pessoa · trem ${st.trem==150?'Expedition':'Vistadome'}. Estimativa com preços de julho de 2027.`;
+  $('resumo').textContent = `${st.adultos} adultos + Laura · ${brl(st.passagem)} de passagem por pessoa · trem ${st.trem==150?'Expedition':'Vistadome'}. Estimativa com preços de julho de 2027.`;
   $('cmpConta').textContent = brl(st.passagem + 575*6/st.adultos);
   const max = Math.max(...cats.map(c=>c.total));
   const open = [...document.querySelectorAll('.cat[open]')].map(d=>d.dataset.k);
@@ -430,7 +430,7 @@ const foto = k => `fotos/${k}.jpg`;
 
 /* ---------- LUGARES ---------- */
 const lugares = [
-  {f:'machu',n:'Machu Picchu',k:'Dia 4 · sábado',b:'O grande dia',t:'A cidade perdida dos incas, no alto de uma montanha cercada de picos verdes. É o motivo da viagem.',l:['Visita à cidadela pelo circuito tradicional (cerca de 2h30)','Vista clássica de cima, com a montanha Huayna Picchu ao fundo','Lhamas soltas andando entre as ruínas','Melhor luz de manhã, quando a neblina vai abrindo'],m:['Ingresso S/ 163 (~R$ 253)','Bebê não paga','Já está no orçamento']},
+  {f:'machu',n:'Machu Picchu',k:'Dia 4 · sábado',b:'O grande dia',t:'A cidade perdida dos incas, no alto de uma montanha cercada de picos verdes. É o motivo da viagem.',l:['Visita à cidadela pelo circuito tradicional (cerca de 2h30)','Vista clássica de cima, com a montanha Huayna Picchu ao fundo','Lhamas soltas andando entre as ruínas','Melhor luz de manhã, quando a neblina vai abrindo'],m:['Ingresso S/ 163 (~R$ 253)','Menor de 3 anos não paga','Já está no orçamento']},
   {f:'trem',n:'Trem pelo vale',k:'Dia 4 · sábado',b:'Passeio em si',t:'O trem desce o vale colado no rio Urubamba, entre paredões de montanha. A viagem já é um passeio.',l:['Sai de Ollantaytambo, cerca de 1h30 até Águas Calientes','Classe Expedition, a mais barata, com janelas grandes','Sentar do lado esquerdo na ida para ver o rio'],m:['~US$ 150 ida e volta','Já está no orçamento']},
   {f:'aguas',n:'Águas Calientes',k:'Dia 4 · sábado',b:'Pé da montanha',t:'Vilarejo no fundo do vale, de onde saem os ônibus para Machu Picchu. Bom para almoçar antes do trem de volta.',l:['Ônibus de 25 minutos até a entrada da cidadela','Mercadinho com almoço barato (menu do dia ~S/ 20)','Feirinha de artesanato perto da estação'],m:['Ônibus US$ 24 ida e volta','Já está no orçamento']},
   {f:'praca',n:'Centro de Cusco',k:'Dias 1, 2 e 6',b:'Onde vamos ficar',t:'A antiga capital inca, cheia de casarões coloniais em cima de muros de pedra. A Praça de Armas é o coração da cidade.',l:['Praça de Armas, de dia e iluminada à noite','Mercado de San Pedro: sucos, frutas e almoço barato','Ruas de pedra do bairro de San Blas','Feirinhas de casaco e manta de alpaca'],m:['Grátis para passear','Casa fica perto da praça']},
