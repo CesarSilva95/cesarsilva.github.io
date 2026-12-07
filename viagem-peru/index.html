@@ -62,7 +62,7 @@
   .mountains{display:block;width:100%;height:auto;margin-top:28px}
 
   /* TOTAL CARD */
-  .total-card{background:var(--tinta);color:#fff;border-radius:24px;padding:28px;margin:-40px auto 0;position:relative;z-index:3;box-shadow:0 20px 50px rgba(42,31,26,.25);display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .total-card{background:var(--tinta);color:#fff;border-radius:24px;padding:28px;margin:22px 0 0;position:relative;z-index:3;box-shadow:0 20px 50px rgba(42,31,26,.25);display:grid;grid-template-columns:1fr 1fr;gap:20px}
   .total-card .lbl{font-size:13px;text-transform:uppercase;letter-spacing:.08em;opacity:.7;font-weight:600}
   .total-card .big{font-family:Fraunces,serif;font-size:clamp(34px,6vw,52px);font-weight:800;color:var(--sol)}
   .total-card .mid{font-family:Fraunces,serif;font-size:clamp(26px,4.5vw,38px);font-weight:800}
@@ -149,7 +149,7 @@
   footer a{color:var(--sol)}
 
   @media (max-width:700px){
-    .total-card{grid-template-columns:1fr;margin:-30px 16px 0;padding:22px}
+    .total-card{grid-template-columns:1fr;padding:22px}
     .day-card{grid-template-columns:1fr}
     .day-art{min-height:170px}
     .compare{grid-template-columns:1fr}
@@ -165,7 +165,7 @@
   <div class="wrap">
     <span class="tag">🇵🇪 Viagem em família · simulação julho</span>
     <h1>Cusco &amp;<br>Machu Picchu</h1>
-    <p class="sub">Roteiro de 7 dias e quanto custa tudo, do carro até a última empanada. Mexa nos botões para ver o preço mudar.</p>
+    <p class="sub">Sete dias entre montanhas, ruínas incas e a cidade perdida de Machu Picchu. Veja os lugares, o roteiro dia a dia e, no fim, quanto fica.</p>
     <div class="chips">
       <span class="chip">📅 Qua 14 → Ter 20 de julho</span>
       <span class="chip">👨‍👩‍👧 6 adultos + bebê no colo</span>
@@ -181,20 +181,6 @@
     <path fill="#f7efe4" d="M0 252 Q360 236 720 250 T1440 246 V260 H0Z"/>
   </svg>
 </header>
-
-<div class="wrap">
-  <div class="total-card" aria-live="polite">
-    <div>
-      <div class="lbl">Total da viagem</div>
-      <div class="big" id="total">R$ 0</div>
-    </div>
-    <div>
-      <div class="lbl">Por adulto</div>
-      <div class="mid" id="porAdulto">R$ 0</div>
-    </div>
-    <div class="note" id="resumo">Estimativa com preços encontrados na internet para julho de 2027.</div>
-  </div>
-</div>
 
 <!-- LUGARES -->
 <section id="lugares">
@@ -221,12 +207,31 @@
   </div>
 </div>
 
+<!-- ROTEIRO -->
+<section id="roteiro">
+  <div class="wrap">
+    <span class="kicker">Dia a dia</span>
+    <h2>O roteiro</h2>
+    <p class="lead">Tranquilo nos primeiros dias por causa da altitude (Cusco fica a 3.400 m), com Machu Picchu no meio da viagem.</p>
+    <div class="days" id="days" role="tablist"></div>
+    <div class="day-card">
+      <div class="day-art" id="dayArt"></div>
+      <div class="day-body">
+        <span class="kicker" id="dayKicker"></span>
+        <h3 id="dayTitle"></h3>
+        <ul id="dayList"></ul>
+        <span class="pill" id="dayPill"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- AJUSTES -->
 <section id="ajustes">
   <div class="wrap">
-    <span class="kicker">Simule</span>
-    <h2>Ajuste do seu jeito</h2>
-    <p class="lead">Mude o número de pessoas ou tire o que não for usar. O total lá em cima recalcula na hora.</p>
+    <span class="kicker">E quanto fica?</span>
+    <h2>Monte do seu jeito</h2>
+    <p class="lead">Mude o número de pessoas ou tire o que não for usar. O total logo abaixo recalcula na hora.</p>
     <div class="ajustes">
       <div class="ajuste">
         <label>Adultos na viagem</label>
@@ -270,26 +275,18 @@
     <span class="kicker">Para onde vai o dinheiro</span>
     <h2>O orçamento por partes</h2>
     <p class="lead">Toque em cada bloco para ver os itens e como cada valor foi calculado.</p>
-    <div class="cats" id="cats"></div>
-  </div>
-</section>
-
-<!-- ROTEIRO -->
-<section id="roteiro">
-  <div class="wrap">
-    <span class="kicker">Dia a dia</span>
-    <h2>O roteiro</h2>
-    <p class="lead">Tranquilo nos primeiros dias por causa da altitude (Cusco fica a 3.400 m), com Machu Picchu no meio da viagem.</p>
-    <div class="days" id="days" role="tablist"></div>
-    <div class="day-card">
-      <div class="day-art" id="dayArt"></div>
-      <div class="day-body">
-        <span class="kicker" id="dayKicker"></span>
-        <h3 id="dayTitle"></h3>
-        <ul id="dayList"></ul>
-        <span class="pill" id="dayPill"></span>
-      </div>
+    <div class="total-card" aria-live="polite">
+    <div>
+      <div class="lbl">Total da viagem</div>
+      <div class="big" id="total">R$ 0</div>
     </div>
+    <div>
+      <div class="lbl">Por adulto</div>
+      <div class="mid" id="porAdulto">R$ 0</div>
+    </div>
+    <div class="note" id="resumo">Estimativa com preços encontrados na internet para julho de 2027.</div>
+  </div>
+    <div class="cats" id="cats"></div>
   </div>
 </section>
 
